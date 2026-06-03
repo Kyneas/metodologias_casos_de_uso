@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeGate — Forjando tu leyenda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       FORGEGATE — DESIGN SYSTEM
+       Palette: Void Black / Ember Red / Tarnished Gold
+    ═══════════════════════════════════════════════ */
+    :root {
+      --void:        #080a0c;
+      --abyss:       #0d0f12;
+      --obsidian:    #141720;
+      --slate:       #1c2028;
+      --stone:       #252b35;
+      --ash:         #323a47;
+      --dust:        #4a5568;
+      --fog:         #718096;
+
+      --ember:       #8b1a1a;
+      --crimson:     #b22222;
+      --hellfire:    #cc2b2b;
+      --flame:       #e03030;
+
+      --gold-dim:    #6b5a1e;
+      --gold-mid:    #9a7c2a;
+      --gold:        #c9a227;
+      --gold-bright: #e8c547;
+      --gold-glow:   #f5d76e;
+
+      --parchment:   #e8e0d0;
+      --bone:        #d4c9b0;
+      --silver:      #a0aab8;
+      --mist:        #7a8799;
+
+      --success:     #2d6a2d;
+      --success-fg:  #5cb85c;
+      --danger-bg:   #3d0a0a;
+      --danger-fg:   #e04040;
+      --warn-fg:     #c9a227;
+
+      --border:      #2a3040;
+      --border-gold: #4a3a10;
+      --border-glow: rgba(201, 162, 39, 0.3);
+
+      --font-display: 'Cinzel', serif;
+      --font-body:    'Crimson Text', serif;
+      --font-mono:    'Share Tech Mono', monospace;
+
+      --radius:      4px;
+      --transition:  0.2s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--void);
+      color: var(--parchment);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,26,26,0.08) 0%, transparent 70%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,0.008) 2px,
+          rgba(255,255,255,0.008) 4px
+        );
+    }
+
+    /* ── SCROLLBAR ─────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--abyss); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* ── HEADER ────────────────────────────────── */
+    .site-header {
+      position: relative;
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(139,26,26,0.12) 0%, transparent 100%);
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .site-header::after {
+      content: '⚔';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18rem;
+      opacity: 0.018;
+      color: var(--crimson);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .logo {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-shadow:
+        0 0 40px rgba(201, 162, 39, 0.4),
+        0 0 80px rgba(201, 162, 39, 0.15),
+        2px 2px 4px rgba(0,0,0,0.9);
+      line-height: 1.1;
+    }
+
+    .logo span {
+      color: var(--crimson);
+      text-shadow:
+        0 0 40px rgba(178, 34, 34, 0.6),
+        2px 2px 4px rgba(0,0,0,0.9);
+    }
+
+    .tagline {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--mist);
+      letter-spacing: 0.12em;
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .header-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .header-ornament::before,
+    .header-ornament::after {
+      content: '';
+      flex: 1;
+      max-width: 160px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim));
+    }
+
+    .header-ornament::after {
+      background: linear-gradient(90deg, var(--gold-dim), transparent);
+    }
+
+    .diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(201,162,39,0.5);
+    }
+
+    /* ── NAV TABS ──────────────────────────────── */
+    .tab-nav {
+      display: flex;
+      align-items: stretch;
+      background: var(--abyss);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 1rem;
+      gap: 2px;
+    }
+
+    .tab-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 0.85rem 1.3rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--fog);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .tab-btn:hover {
+      color: var(--gold-bright);
+      background: rgba(201,162,39,0.05);
+    }
+
+    .tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      background: rgba(201,162,39,0.07);
+    }
+
+    .tab-btn .cu-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--crimson);
+      letter-spacing: 0.1em;
+      margin-bottom: 2px;
+      opacity: 0.8;
+    }
+
+    /* ── MAIN CONTENT ──────────────────────────── */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .tab-panel {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    .panel-heading {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .panel-heading::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--crimson);
+      border-radius: 2px;
+    }
+
+    .panel-subtitle {
+      font-style: italic;
+      color: var(--mist);
+      font-size: 0.88rem;
+      margin-top: -1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── SHARED COMPONENT STYLES (overrides) ────── */
+    /* All panels/cards */
+    .fg-panel, fieldset, .panel, .card, .container > * {
+      background-color: var(--obsidian) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius) !important;
+    }
+
+    fieldset {
+      padding: 1.25rem !important;
+      margin-bottom: 1.25rem !important;
+    }
+
+    legend {
+      background: var(--obsidian) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--gold) !important;
+      font-family: var(--font-display) !important;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.08em !important;
+      padding: 0.15rem 0.6rem !important;
+      border-radius: var(--radius) !important;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display) !important;
+      color: var(--gold) !important;
+    }
+
+    h2 {
+      font-size: 0.8rem !important;
+      letter-spacing: 0.1em !important;
+      color: var(--mist) !important;
+      text-transform: uppercase !important;
+    }
+
+    label {
+      color: var(--bone) !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.9rem !important;
+    }
+
+    select, input[type="number"], input[type="text"], input[type="checkbox"] {
+      background-color: var(--slate) !important;
+      border: 1px solid var(--ash) !important;
+      color: var(--parchment) !important;
+      border-radius: var(--radius) !important;
+    }
+
+    select:focus, input:focus {
+      outline: none !important;
+      border-color: var(--gold-dim) !important;
+      box-shadow: 0 0 0 2px rgba(201,162,39,0.15) !important;
+    }
+
+    /* Buttons */
+    button:not(.secondary):not(.btn-success):not(.btn-danger):not(.btn-primary):not(.tab-btn) {
+      background-color: var(--ember) !important;
+      color: var(--gold-bright) !important;
+      font-family: var(--font-display) !important;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.06em !important;
+      border: 1px solid var(--gold-dim) !important;
+      border-radius: var(--radius) !important;
+      transition: all var(--transition) !important;
+    }
+
+    button:not(.secondary):not(.btn-success):not(.btn-danger):not(.btn-primary):not(.tab-btn):hover:not(:disabled) {
+      background-color: var(--crimson) !important;
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 12px rgba(201,162,39,0.2) !important;
+    }
+
+    button:disabled {
+      background-color: var(--stone) !important;
+      color: var(--dust) !important;
+      border-color: var(--border) !important;
+      box-shadow: none !important;
+    }
+
+    /* btn-* variants */
+    .btn-primary {
+      background-color: #1a3060 !important;
+      border: 1px solid #2a4a90 !important;
+      color: #a0c4ff !important;
+      font-family: var(--font-display) !important;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.05em !important;
+    }
+    .btn-primary:hover:not(:disabled) { background-color: #1d3d80 !important; }
+
+    .btn-success {
+      background-color: var(--success) !important;
+      border: 1px solid #3a8a3a !important;
+      color: #90ee90 !important;
+      font-family: var(--font-display) !important;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.05em !important;
+    }
+    .btn-success:hover:not(:disabled) { background-color: #3a7a3a !important; }
+
+    .btn-danger {
+      background-color: var(--danger-bg) !important;
+      border: 1px solid var(--ember) !important;
+      color: var(--flame) !important;
+      font-family: var(--font-display) !important;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.05em !important;
+    }
+    .btn-danger:hover:not(:disabled) { background-color: #550a0a !important; }
+
+    .secondary {
+      background: transparent !important;
+      color: var(--gold) !important;
+      border: 1px solid var(--gold-dim) !important;
+      font-family: var(--font-display) !important;
+      font-size: 0.75rem !important;
+    }
+    .secondary:hover { background: rgba(201,162,39,0.1) !important; }
+
+    /* Tables */
+    table { border-collapse: collapse; }
+    th {
+      background-color: var(--slate) !important;
+      color: var(--gold) !important;
+      font-family: var(--font-display) !important;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.06em !important;
+    }
+    td {
+      border-bottom: 1px solid var(--border) !important;
+      color: var(--bone) !important;
+      font-size: 0.88rem !important;
+    }
+    th, td { border: 1px solid var(--border) !important; padding: 0.65rem 0.75rem !important; }
+
+    /* Consoles / Log areas */
+    .console, #consola, .logs-container, #logs, #logs-container, .log-console, #logConsole {
+      background-color: #060809 !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius) !important;
+      font-family: var(--font-mono) !important;
+      font-size: 0.8rem !important;
+    }
+
+    /* Alerts */
+    .alert-error {
+      background: var(--danger-bg) !important;
+      border: 1px solid var(--ember) !important;
+      color: var(--flame) !important;
+      border-radius: var(--radius) !important;
+    }
+    .alert-success {
+      background: #0d2b0d !important;
+      border: 1px solid #2a5a2a !important;
+      color: var(--success-fg) !important;
+      border-radius: var(--radius) !important;
+    }
+
+    /* Badges */
+    .status-pending  { background: #2a2000 !important; color: var(--warn-fg) !important; border: 1px solid var(--gold-dim) !important; }
+    .status-processing { background: #0a1a30 !important; color: #6aabff !important; border: 1px solid #2a4a80 !important; }
+    .status-paid     { background: #0d2b0d !important; color: var(--success-fg) !important; border: 1px solid #2a5a2a !important; }
+    .status-rejected { background: var(--danger-bg) !important; color: var(--flame) !important; border: 1px solid var(--ember) !important; }
+
+    /* Reservation box */
+    .reservation-box {
+      background-color: #0f1520 !important;
+      border-left: 3px solid var(--gold) !important;
+      border-radius: var(--radius) !important;
+    }
+
+    /* Simulation controls */
+    .simulation-controls {
+      background-color: #100c04 !important;
+      border-color: var(--gold-dim) !important;
+    }
+
+    /* Checkbox styling */
+    input[type="checkbox"] {
+      accent-color: var(--crimson) !important;
+      width: 15px !important; height: 15px !important;
+    }
+
+    /* TTL timer */
+    .ttl-alert { color: var(--flame) !important; }
+    .text-danger { color: var(--danger-fg) !important; }
+    .text-success { color: var(--success-fg) !important; }
+
+    /* Badge (log-01) */
+    .badge { font-family: var(--font-display) !important; font-size: 0.72rem !important; letter-spacing: 0.05em !important; border-radius: 3px !important; }
+    .badge.pending   { background: #2a2000 !important; color: var(--warn-fg) !important; }
+    .badge.success   { background: #0d2b0d !important; color: var(--success-fg) !important; }
+    .badge.error     { background: var(--danger-bg) !important; color: var(--flame) !important; }
+    .badge.async     { background: #0a1a30 !important; color: #6aabff !important; }
+
+    /* ── CU-CAR-01 overrides ─────────────────── */
+    #tab-car-01 .container {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1.5rem !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+    @media (max-width: 640px) {
+      #tab-car-01 .container { grid-template-columns: 1fr !important; }
+    }
+    #tab-car-01 .empty-cart { color: var(--mist) !important; font-style: italic; }
+
+    /* ── CU-CAR-03 overrides ─────────────────── */
+    #tab-car-03 .container {
+      max-width: 100% !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    #tab-car-03 .panel { margin-bottom: 1.25rem !important; }
+    #tab-car-03 .cart-list li { color: var(--bone) !important; border-bottom-color: var(--border) !important; }
+    #tab-car-03 .empty-cart { color: var(--mist) !important; }
+
+    /* ── CU-INV-03 overrides ─────────────────── */
+    #tab-inv-03 .container {
+      max-width: 100% !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    /* ── CU-FAC-01 overrides ─────────────────── */
+    #tab-fac-01 .container {
+      max-width: 100% !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    #tab-fac-01 .order-details p { color: var(--bone) !important; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    #tab-fac-01 .simulator-actions { border-top-color: var(--border) !important; }
+    #tab-fac-01 #panel-simulator p { color: var(--mist) !important; }
+
+    /* ── CU-LOG-01 overrides ─────────────────── */
+    #tab-log-01 .card {
+      background-color: var(--obsidian) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: none !important;
+    }
+    #tab-log-01 .status-container { color: var(--bone) !important; }
+    #tab-log-01 .log-info  { color: #4af626; }
+    #tab-log-01 .log-warn  { color: var(--warn-fg); }
+    #tab-log-01 .log-error { color: var(--flame); }
+    #tab-log-01 .log-system{ color: #4dd0e1; }
+
+    /* General log colors (car-01) */
+    .log-info    { color: #9cdcfe !important; }
+    .log-success { color: #4af626 !important; }
+    .log-error   { color: #f44747 !important; }
+    .log-warning { color: var(--warn-fg) !important; }
+    .log-system  { color: #555f70 !important; }
+
+    /* ── FOOTER ────────────────────────────────── */
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--dust);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      font-family: var(--font-display);
+    }
+
+    .site-footer span { color: var(--gold-dim); }
+
+    /* ── RESPONSIVE ────────────────────────────── */
+    @media (max-width: 480px) {
+      .tab-btn { padding: 0.7rem 0.9rem; }
+      .tab-btn .cu-label { display: none; }
+      .tab-panel { padding: 1.25rem 0.75rem; }
+    }
+
+    /* hidden utility */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ SITE HEADER ═══════════════ -->
+  <header class="site-header">
+    <div class="logo">Forge<span>Gate</span></div>
+    <p class="tagline">Forjando tu leyenda, dentro y fuera de la pantalla.</p>
+    <div class="header-ornament"><div class="diamond"></div></div>
+  </header>
+
+  <!-- ═══════════════ TAB NAVIGATION ════════════ -->
+  <nav class="tab-nav" role="tablist" aria-label="Casos de Uso">
+    <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-car-01" onclick="switchTab('car-01')">
+      <span class="cu-label">CU-CAR-01</span>Validar disponibilidad híbrida
+    </button>
+    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-car-03" onclick="switchTab('car-03')">
+      <span class="cu-label">CU-CAR-03</span>Validar elegibilidad de cuenta
+    </button>
+    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-inv-03" onclick="switchTab('inv-03')">
+      <span class="cu-label">CU-INV-03</span>Reservar inventario temporal
+    </button>
+    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-fac-01" onclick="switchTab('fac-01')">
+      <span class="cu-label">CU-FAC-01</span>Procesar pago
+    </button>
+    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-log-01" onclick="switchTab('log-01')">
+      <span class="cu-label">CU-LOG-01</span>Inyectar licencia en Battle.net
+    </button>
+  </nav>
+
+  <!-- ═══════════════ TAB PANELS ════════════════ -->
+  <main>
+
+    <!-- ─── CU-CAR-01 ──────────────────────────── -->
+    <section id="tab-car-01" class="tab-content active" role="tabpanel">
+      <div class="tab-panel">
+        <h2 class="panel-heading">Validar Disponibilidad Híbrida</h2>
+        <p class="panel-subtitle">Orquestación transaccional · Failover · Circuit Breaker</p>
+
+        <div class="container">
+          <div>
+            <fieldset class="simulation-controls">
+              <legend>Controles de Entorno (Simulación de Fallos)</legend>
+              <div class="checkbox-group">
+                <input type="checkbox" id="car01-sim-db-fail" />
+                <label for="car01-sim-db-fail">Simular Caída DB Local (Fallo Crítico / Failover)</label>
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="car01-sim-api-fail" />
+                <label for="car01-sim-api-fail">Simular Latencia API Blizzard (&gt;200ms Circuit Breaker)</label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Catálogo Interactivo</legend>
+              <div class="form-group">
+                <label for="car01-producto">Seleccionar Producto</label>
+                <select id="car01-producto">
+                  <option value="fisico_logitech">LOGITECH M90 (Físico) - Stock Local: 4 u.</option>
+                  <option value="digital_blizzard">WoW 30 Days License (Digital) - API Blizzard</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="car01-cantidad">Cantidad a reservar</label>
+                <input type="number" id="car01-cantidad" value="1" min="1" max="10" />
+              </div>
+              <button id="car01-btn-agregar" onclick="car01_orquestarAgregado()">Añadir al Carrito</button>
+            </fieldset>
+          </div>
+
+          <div>
+            <fieldset style="padding:0;overflow:hidden;border:none!important;background:transparent!important;">
+              <legend style="margin:0 0 0.5rem 0;background:transparent!important;border:none!important;padding:0!important;">Log de Orquestación (OpenTelemetry simulado)</legend>
+              <div id="car01-consola" class="console" style="height:220px;">
+                <p class="log-system">[*] Sesión de usuario autenticada. Carrito inicializado.</p>
+                <p class="log-system">[*] Conectividad red externa: OK.</p>
+              </div>
+            </fieldset>
+
+            <fieldset style="padding:0;overflow:hidden;margin-top:1rem;">
+              <legend style="margin:1rem 0 0 1rem;">Carrito Activo</legend>
+              <table>
+                <thead>
+                  <tr><th>Producto</th><th>Cant.</th><th>Estado de Reserva</th></tr>
+                </thead>
+                <tbody id="car01-carrito-body">
+                  <tr><td colspan="3" class="empty-cart" style="text-align:center;padding:1rem;font-style:italic;">El carrito está vacío.</td></tr>
+                </tbody>
+              </table>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CU-CAR-03 ──────────────────────────── -->
+    <section id="tab-car-03" class="tab-content" role="tabpanel">
+      <div class="tab-panel">
+        <h2 class="panel-heading">Validar Elegibilidad de Cuenta</h2>
+        <p class="panel-subtitle">Validación de licencias · Dependencias de catálogo · Propiedad duplicada</p>
+
+        <div class="container">
+          <div class="panel">
+            <h2>Simulador de Estado (Mock API)</h2>
+            <div class="checkbox-group">
+              <input type="checkbox" id="car03-chk-owns-item">
+              <label for="car03-chk-owns-item">4a. El usuario ya posee este ítem</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="car03-chk-owns-base" checked>
+              <label for="car03-chk-owns-base">Posee la dependencia (Juego Base)</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="car03-chk-error-503">
+              <label for="car03-chk-error-503">5a. Simular caída de BD / API (HTTP 503)</label>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="font-family:var(--font-display)!important;color:var(--mist)!important;text-transform:uppercase!important;letter-spacing:0.1em!important;font-size:0.8rem!important;margin-bottom:0.75rem;">Catálogo de Productos</h2>
+            <div class="form-group">
+              <label for="car03-product-select">Seleccionar Ítem Digital:</label>
+              <select id="car03-product-select">
+                <option value="base">World of Warcraft (Juego Base)</option>
+                <option value="expansion">WoW: The War Within (Expansión)</option>
+              </select>
+            </div>
+            <button id="car03-btn-add">Agregar al Carrito</button>
+          </div>
+
+          <div id="car03-message-box" class="alert" style="display:none;"></div>
+
+          <div>
+            <h2 style="font-family:var(--font-display)!important;color:var(--mist)!important;text-transform:uppercase!important;letter-spacing:0.1em!important;font-size:0.8rem!important;margin-bottom:0.75rem;">Carrito Actual</h2>
+            <ul id="car03-cart-list" class="cart-list" style="list-style:none;padding:0;margin:0;">
+              <li class="empty-cart" style="color:var(--mist);font-style:italic;padding:0.5rem 0;">El carrito está vacío.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CU-INV-03 ──────────────────────────── -->
+    <section id="tab-inv-03" class="tab-content" role="tabpanel">
+      <div class="tab-panel">
+        <h2 class="panel-heading">Reservar Inventario Temporal</h2>
+        <p class="panel-subtitle">Bloqueo distribuido · TTL · Worker de limpieza compensatoria</p>
+
+        <div class="container">
+          <div class="panel">
+            <h2>1. Estado del Inventario Local (DB)</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>Producto</th><th>Tipo</th>
+                  <th>Stock Total</th><th>Reservado (Bloqueado)</th><th>Disponible</th>
+                </tr>
+              </thead>
+              <tbody id="inv03-inventory-body"></tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h2>2. Sistema de Checkout / Carrito</h2>
+            <div class="form-group">
+              <label for="inv03-product-select">Seleccionar Producto:</label>
+              <select id="inv03-product-select"></select>
+            </div>
+            <div class="form-group">
+              <label for="inv03-qty-input">Cantidad a reservar:</label>
+              <input type="number" id="inv03-qty-input" value="1" min="1" max="100" />
+            </div>
+            <button id="inv03-btn-reserve" class="btn btn-primary" onclick="inv03_iniciarCheckout()">Iniciar Checkout (Solicitar Bloqueo)</button>
+
+            <div id="inv03-active-reservation" class="reservation-box" style="display:none;padding:1rem;margin-top:1rem;">
+              <h3 style="margin-top:0;color:var(--gold);font-family:var(--font-display);font-size:0.95rem;">Reserva Activa</h3>
+              <p><strong>Producto:</strong> <span id="inv03-res-product"></span> | <strong>Cantidad:</strong> <span id="inv03-res-qty"></span></p>
+              <p>El stock se encuentra bloqueado temporalmente. Esperando resolución de pasarela de pago...</p>
+              <p>Tiempo de vida (TTL): <span id="inv03-ttl-timer" class="ttl-alert">30</span> segundos</p>
+              <div style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap;">
+                <button id="inv03-btn-pay"    class="btn btn-success" onclick="inv03_simularPago()">Simular Pago Exitoso (Webhook)</button>
+                <button id="inv03-btn-expire" class="btn btn-danger"  onclick="inv03_simularExpiracionWorker()">Simular Worker (Forzar Expiración TTL)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>3. Logs del Sistema (Monitoreo)</h2>
+            <div id="inv03-logs-container" style="background:#060809;color:#4af626;font-family:var(--font-mono);padding:1rem;height:200px;overflow-y:auto;border-radius:4px;font-size:0.82rem;line-height:1.4;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CU-FAC-01 ──────────────────────────── -->
+    <section id="tab-fac-01" class="tab-content" role="tabpanel">
+      <div class="tab-panel">
+        <h2 class="panel-heading">Procesar Pago</h2>
+        <p class="panel-subtitle">Pasarela MercadoPago · Webhook · Polling de contingencia · Flujo en cascada</p>
+
+        <div class="container" style="display:flex;flex-direction:column;gap:1.25rem;">
+
+          <div class="panel">
+            <h2>Interfaz del Cliente / Carrito</h2>
+            <div class="order-details" style="margin-bottom:1.25rem;line-height:1.7;">
+              <p><strong>Precondición:</strong> Usuario Logueado (ID: USR-451)</p>
+              <p><strong>ID Pedido:</strong> ORD-8842</p>
+              <p><strong>Monto Total:</strong> $12,450.00</p>
+              <p><strong>Estado:</strong> <span id="fac01-status-badge" class="badge status-pending">Pendiente de Pago</span></p>
+            </div>
+            <button id="fac01-btn-pay" class="btn-primary" style="width:auto;padding:0.65rem 1.5rem;">Pagar con MercadoPago</button>
+            <p id="fac01-msg-retry" class="hidden" style="color:var(--flame);margin-top:0.75rem;font-weight:600;font-size:0.9rem;">El pago fue rechazado. Puedes intentar nuevamente.</p>
+          </div>
+
+          <div id="fac01-panel-simulator" class="panel hidden">
+            <h2>Simulador de Pasarela (MercadoPago)</h2>
+            <p style="color:var(--mist);font-size:0.88rem;">Esperando resolución de la transacción delegada...</p>
+            <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;padding-top:0.75rem;border-top:1px dashed var(--border);">
+              <button id="fac01-btn-webhook-ok"  class="btn-success" style="width:100%;">[Webhook] Simular Pago Aprobado</button>
+              <button id="fac01-btn-webhook-fail" class="btn-danger"  style="width:100%;">[Webhook] Simular Pago Rechazado</button>
+              <button id="fac01-btn-polling-ok"  class="btn-success" style="width:100%;">[Worker Contingencia] Simular Aprobación por Polling API</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Logs del Sistema / Backend</h2>
+            <div id="fac01-logs" style="background:#060809;color:#d1d5db;border-radius:4px;padding:1rem;height:240px;overflow-y:auto;font-family:var(--font-mono);font-size:0.8rem;line-height:1.5;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CU-LOG-01 ──────────────────────────── -->
+    <section id="tab-log-01" class="tab-content" role="tabpanel">
+      <div class="tab-panel">
+        <h2 class="panel-heading">Inyectar Licencia en Battle.net</h2>
+        <p class="panel-subtitle">Idempotencia · OAuth2 · Circuit Breaker · Dead Letter Queue</p>
+
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+          <div class="card" style="padding:1.5rem;">
+            <h2 style="font-family:var(--font-display)!important;color:var(--gold)!important;font-size:1rem!important;margin-bottom:1rem!important;letter-spacing:0.05em!important;text-transform:none!important;">Simulador CU-LOG-01: Inyección en Battle.net</h2>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="log01-stock">Precondición 1: Stock Local de Licencias</label>
+              <select id="log01-stock">
+                <option value="true">Disponible (Stock &gt; 0)</option>
+                <option value="false">Agotado (Falla 2a)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="log01-oauth">Precondición 2: Estado del Token OAuth2 (Cliente)</label>
+              <select id="log01-oauth">
+                <option value="valid">Válido y Autorizado</option>
+                <option value="invalid">Expirado / Revocado (Excepción 401/403)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label for="log01-apiStatus">Precondición Externa: Estado API Battle.net (Blizzard)</label>
+              <select id="log01-apiStatus">
+                <option value="200">Disponible y Rápida (Flujo Normal)</option>
+                <option value="timeout">Latencia Alta intermitente (Flujo 3a - Retry)</option>
+                <option value="down">Indisponible prolongada (Flujo 3b - Circuit Breaker)</option>
+              </select>
+            </div>
+
+            <button id="log01-triggerBtn">Disparar Webhook de Pago Exitoso</button>
+          </div>
+
+          <div class="card" style="padding:1.25rem;">
+            <h2 style="font-family:var(--font-display)!important;color:var(--gold)!important;font-size:0.9rem!important;margin-bottom:0.75rem!important;letter-spacing:0.05em!important;text-transform:none!important;">Monitoreo de Orden #ORD-90210</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-weight:600;">
+              <span style="color:var(--bone);">Estado actual:</span>
+              <span id="log01-orderStatus" class="badge pending">Aguardando Pago</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:1.25rem;">
+            <h2 style="font-family:var(--font-display)!important;color:var(--gold)!important;font-size:0.9rem!important;margin-bottom:0.75rem!important;letter-spacing:0.05em!important;text-transform:none!important;">Log de Ejecución (Sistema de Orquestación)</h2>
+            <div id="log01-logConsole" class="log-console" style="background:#060809;color:#4af626;padding:1rem;border-radius:4px;height:240px;overflow-y:auto;font-family:var(--font-mono);font-size:0.82rem;">
+              <p class="log-system">&gt;&gt; Sistema inicializado. Esperando eventos de pago...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ SITE FOOTER ════════════════ -->
+  <footer class="site-footer">
+    <span>ForgeGate</span> &nbsp;·&nbsp; Sistema de Gestión E-Commerce &nbsp;·&nbsp; Prototipo Funcional
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════ -->
+  <script>
+    /* ══════════════════════════════════════════
+       TAB NAVIGATION
+    ══════════════════════════════════════════ */
+    function switchTab(id) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => { el.classList.remove('active'); el.setAttribute('aria-selected','false'); });
+      const panel = document.getElementById('tab-' + id);
+      const btn   = document.querySelector(`[aria-controls="tab-${id}"]`);
+      if (panel) panel.classList.add('active');
+      if (btn)   { btn.classList.add('active'); btn.setAttribute('aria-selected','true'); }
+    }
+
+    /* ══════════════════════════════════════════
+       CU-CAR-01 — Orquestación de Stock
+    ══════════════════════════════════════════ */
+    (function() {
+      const consola    = document.getElementById('car01-consola');
+      const btnAgregar = document.getElementById('car01-btn-agregar');
+      const selectProd = document.getElementById('car01-producto');
+      const inputCant  = document.getElementById('car01-cantidad');
+      const tbodyCart  = document.getElementById('car01-carrito-body');
+      let carrito = [];
+
+      function log(mensaje, tipo='info') {
+        const p = document.createElement('p');
+        const ts = new Date().toISOString().split('T')[1].slice(0,-1);
+        p.className = 'log-' + tipo;
+        p.textContent = '[' + ts + '] ' + mensaje;
+        consola.appendChild(p);
+        consola.scrollTop = consola.scrollHeight;
+      }
+
+      function transaccionDBLocal(idProducto, cantidad) {
+        return new Promise((resolve, reject) => {
+          log('Iniciando validación en Base de Datos Local...', 'info');
+          const fallaDB = document.getElementById('car01-sim-db-fail').checked;
+          setTimeout(() => {
+            if (fallaDB) {
+              log('Timeout de conexión en DB Primaria.', 'warning');
+              log('Intentando Failover hacia réplica de lectura...', 'warning');
+              setTimeout(() => {
+                log('Réplica de lectura no responde. Abortando operación general.', 'error');
+                reject(new Error('Error Crítico: Indisponibilidad de DB Local.'));
+              }, 100);
+            } else {
+              if (idProducto === 'fisico_logitech') {
+                if (cantidad <= 4) {
+                  log('Stock físico disponible validado y reservado en DB Local.', 'success');
+                  resolve({ estado: 'Reservado (DB Local)' });
+                } else {
+                  reject(new Error('Stock físico insuficiente para la cantidad solicitada.'));
+                }
+              } else {
+                log('Catálogo digital validado en DB Local.', 'info');
+                resolve({ estado: 'Pendiente Orquestación' });
+              }
+            }
+          }, fallaDB ? 200 : 30);
+        });
+      }
+
+      function aprovisionarAPIBlizzard() {
+        return new Promise((resolve, reject) => {
+          log('Orquestando petición asíncrona hacia API Blizzard...', 'info');
+          const fallaAPI = document.getElementById('car01-sim-api-fail').checked;
+          setTimeout(() => {
+            if (fallaAPI) {
+              log('Timeout de 200ms excedido. ¡Circuit Breaker activado!', 'error');
+              reject(new Error('El ítem digital no está disponible en este momento (Fallo API Externa).'));
+            } else {
+              log('Respuesta OK 200 de API Blizzard. Licencia aprovisionada.', 'success');
+              log('Estado guardado en caché distribuida (Redis) con TTL.', 'info');
+              resolve({ estado: 'Reservado (Redis TTL)' });
+            }
+          }, fallaAPI ? 250 : 80);
+        });
+      }
+
+      window.car01_orquestarAgregado = async function() {
+        const idProducto    = selectProd.value;
+        const nombreProducto = selectProd.options[selectProd.selectedIndex].text.split('-')[0].trim();
+        const cantidad      = parseInt(inputCant.value);
+        const esDigital     = idProducto === 'digital_blizzard';
+
+        btnAgregar.disabled = true;
+        log('--- Inicia petición: Agregar ' + cantidad + 'x [' + nombreProducto + '] ---', 'system');
+
+        try {
+          let resultadoLocal = await transaccionDBLocal(idProducto, cantidad);
+          let estadoFinal    = resultadoLocal.estado;
+          if (esDigital) {
+            let resultadoExterno = await aprovisionarAPIBlizzard();
+            estadoFinal = resultadoExterno.estado;
+          }
+          actualizarUICart(nombreProducto, cantidad, estadoFinal);
+          log('Operación completada: Consistencia mantenida. Carrito actualizado.', 'success');
+        } catch (error) {
+          log(error.message, 'error');
+          alert(error.message);
+        } finally {
+          btnAgregar.disabled = false;
+        }
+      };
+
+      function actualizarUICart(nombre, cantidad, estado) {
+        carrito.push({ nombre, cantidad, estado });
+        if (carrito.length === 1) tbodyCart.innerHTML = '';
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + nombre + '</td><td>' + cantidad + '</td><td><span style="color:#4af626;font-weight:500;">✓ ' + estado + '</span></td>';
+        tbodyCart.appendChild(tr);
+      }
+    })();
+
+    /* ══════════════════════════════════════════
+       CU-CAR-03 — Validación de Licencias
+    ══════════════════════════════════════════ */
+    (function() {
+      const btnAdd      = document.getElementById('car03-btn-add');
+      const selectProd  = document.getElementById('car03-product-select');
+      const chkOwnsItem = document.getElementById('car03-chk-owns-item');
+      const chkOwnsBase = document.getElementById('car03-chk-owns-base');
+      const chkErr503   = document.getElementById('car03-chk-error-503');
+      const msgBox      = document.getElementById('car03-message-box');
+      const cartList    = document.getElementById('car03-cart-list');
+      let cart = [];
+
+      function showMessage(msg, type) {
+        msgBox.innerHTML = msg;
+        msgBox.className = 'alert alert-' + type;
+        msgBox.style.display = 'block';
+      }
+
+      function updateCartUI() {
+        cartList.innerHTML = '';
+        if (cart.length === 0) {
+          cartList.innerHTML = '<li class="empty-cart" style="color:var(--mist);font-style:italic;padding:0.5rem 0;">El carrito está vacío.</li>';
+        } else {
+          cart.forEach(item => {
+            const li = document.createElement('li');
+            li.style.cssText = 'padding:0.6rem 0;border-bottom:1px solid var(--border);color:var(--bone);display:flex;justify-content:space-between;';
+            li.textContent = item;
+            cartList.appendChild(li);
+          });
+        }
+      }
+
+      btnAdd.addEventListener('click', () => {
+        msgBox.style.display = 'none';
+        const productType = selectProd.value;
+        const productName = selectProd.options[selectProd.selectedIndex].text;
+
+        if (chkErr503.checked) {
+          showMessage('<strong>Error 503:</strong> Servicio no disponible. Se realizó rollback de la transacción en memoria.', 'error');
+          return;
+        }
+        if (chkOwnsItem.checked) {
+          showMessage('<strong>Error:</strong> Ya posees la licencia para <em>' + productName + '</em>. No es posible adquirir ítems duplicados.', 'error');
+          return;
+        }
+        if (productType === 'expansion' && !chkOwnsBase.checked) {
+          const hasBaseInCart = cart.includes('World of Warcraft (Juego Base)');
+          if (!hasBaseInCart) {
+            showMessage(
+              '<strong>Error de Compatibilidad:</strong> Careces de la dependencia obligatoria (Juego Base). No puedes adquirir esta expansión.<br>' +
+              '<button class="secondary" style="margin-top:0.5rem;" onclick="car03_addSuggestedBaseGame()">Agregar Juego Base sugerido</button>',
+              'error'
+            );
+            return;
+          }
+        }
+        cart.push(productName);
+        updateCartUI();
+        showMessage('<strong>Éxito:</strong> Validación correcta. <em>' + productName + '</em> agregado al carrito.', 'success');
+      });
+
+      window.car03_addSuggestedBaseGame = function() {
+        const baseGameName = 'World of Warcraft (Juego Base)';
+        if (!cart.includes(baseGameName)) {
+          cart.push(baseGameName);
+          updateCartUI();
+          chkOwnsBase.checked = true;
+          showMessage('<strong>Éxito:</strong> Se ha añadido <em>' + baseGameName + '</em> al carrito dinámicamente. Ahora puedes proceder con la expansión.', 'success');
+        }
+      };
+    })();
+
+    /* ══════════════════════════════════════════
+       CU-INV-03 — Reservar Inventario Temporal
+    ══════════════════════════════════════════ */
+    (function() {
+      const database = {
+        'PROD-FIS-001': { id:'PROD-FIS-001', nombre:'Edición Coleccionista Juego Físico',  tipo:'Físico',               total:50,   reservado:0 },
+        'PROD-DIG-002': { id:'PROD-DIG-002', nombre:'Pase de Temporada (Clave Digital)',    tipo:'Digital (API Blizzard)', total:1000, reservado:0 }
+      };
+
+      let sesion = null;
+      let ttlInterval = null;
+      const TTL_MAX = 30;
+
+      function renderInventory() {
+        const tbody = document.getElementById('inv03-inventory-body');
+        tbody.innerHTML = '';
+        for (const key in database) {
+          const item = database[key];
+          const disp = item.total - item.reservado;
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + item.id + '</td>' +
+            '<td>' + item.nombre + '</td>' +
+            '<td>' + item.tipo + '</td>' +
+            '<td>' + item.total + '</td>' +
+            '<td class="' + (item.reservado > 0 ? 'text-danger' : '') + '">' + item.reservado + '</td>' +
+            '<td class="' + (disp > 0 ? 'text-success' : 'text-danger') + '">' + disp + '</td>';
+          tbody.appendChild(tr);
+        }
+      }
+
+      function populateSelect() {
+        const sel = document.getElementById('inv03-product-select');
+        sel.innerHTML = '';
+        for (const key in database) {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = database[key].nombre + ' (' + database[key].tipo + ')';
+          sel.appendChild(opt);
+        }
+      }
+
+      function log(msg) {
+        const el = document.getElementById('inv03-logs-container');
+        const time = new Date().toISOString().split('T')[1].slice(0,-1);
+        const div = document.createElement('div');
+        div.innerHTML = '<span style="color:#555f70;margin-right:8px;">[' + time + ']</span>' + msg;
+        el.appendChild(div);
+        el.scrollTop = el.scrollHeight;
+      }
+
+      window.inv03_iniciarCheckout = async function() {
+        if (sesion) { log('❌ Error: Ya existe una sesión de checkout en curso.'); return; }
+        const prodId = document.getElementById('inv03-product-select').value;
+        const qty    = parseInt(document.getElementById('inv03-qty-input').value, 10);
+        const item   = database[prodId];
+
+        if (!item || isNaN(qty) || qty <= 0) { log('❌ Error: Parámetros de entrada inválidos.'); return; }
+
+        const disp = item.total - item.reservado;
+        log('🛒 Iniciando solicitud de reserva para ' + qty + 'x [' + prodId + ']...');
+        const t0 = performance.now();
+
+        if (qty > disp) { log('❌ Rechazo: Stock insuficiente para [' + prodId + ']. Disponible: ' + disp); return; }
+
+        if (item.tipo.includes('Digital')) {
+          log('🌐 Contactando API de Blizzard para validar cuota de consumo...');
+          await new Promise(r => setTimeout(r, 150 + Math.random() * 150));
+        }
+
+        item.reservado += qty;
+        const latency = (performance.now() - t0).toFixed(2);
+
+        if (latency < 100 || item.tipo.includes('Digital')) {
+          log('✅ Éxito: Bloqueo distribuido completado en ' + latency + 'ms.');
+        } else {
+          log('⚠️ Advertencia de rendimiento: Bloqueo superó los 100ms (' + latency + 'ms).');
+        }
+
+        sesion = { productoId: prodId, cantidad: qty, ttl: TTL_MAX };
+        actualizarUIReserva();
+        renderInventory();
+        iniciarTimerTTL();
+      };
+
+      function iniciarTimerTTL() {
+        document.getElementById('inv03-ttl-timer').textContent = sesion.ttl;
+        ttlInterval = setInterval(() => {
+          sesion.ttl--;
+          document.getElementById('inv03-ttl-timer').textContent = sesion.ttl;
+          if (sesion.ttl <= 0) { log('⏱️ El TTL expiró asíncronamente en backend.'); inv03_simularExpiracionWorker(); }
+        }, 1000);
+      }
+
+      window.inv03_simularPago = function() {
+        if (!sesion) return;
+        clearInterval(ttlInterval);
+        const { productoId, cantidad } = sesion;
+        const item = database[productoId];
+        log('💳 Webhook de Pasarela de Pago recibido: APROBADO.');
+        log('💾 Consolidando transacción. Deduciendo stock real...');
+        item.total -= cantidad;
+        item.reservado -= cantidad;
+        limpiarSesion();
+        log('✅ Compra completada exitosamente. Lock liberado.');
+      };
+
+      window.inv03_simularExpiracionWorker = function() {
+        if (!sesion) return;
+        clearInterval(ttlInterval);
+        const { productoId, cantidad } = sesion;
+        database[productoId].reservado -= cantidad;
+        log('🔄 Worker de limpieza ejecutado (Redis Keyspace Notification).');
+        log('🔓 Reversando transacción compensatoria. Liberando ' + cantidad + ' unidades de [' + productoId + '].');
+        limpiarSesion();
+        log('ℹ️ Sesión de checkout anulada por Timeout.');
+      };
+
+      function limpiarSesion() {
+        sesion = null;
+        document.getElementById('inv03-active-reservation').style.display = 'none';
+        document.getElementById('inv03-btn-reserve').disabled = false;
+        renderInventory();
+      }
+
+      function actualizarUIReserva() {
+        document.getElementById('inv03-btn-reserve').disabled = true;
+        document.getElementById('inv03-res-product').textContent = database[sesion.productoId].nombre;
+        document.getElementById('inv03-res-qty').textContent     = sesion.cantidad;
+        document.getElementById('inv03-active-reservation').style.display = 'block';
+      }
+
+      renderInventory();
+      populateSelect();
+      log('Sistema inicializado. Conexiones a DB Local y API Blizzard establecidas.');
+    })();
+
+    /* ══════════════════════════════════════════
+       CU-FAC-01 — Procesar Pago
+    ══════════════════════════════════════════ */
+    (function() {
+      const btnPay        = document.getElementById('fac01-btn-pay');
+      const btnWebhookOk  = document.getElementById('fac01-btn-webhook-ok');
+      const btnWebhookFail= document.getElementById('fac01-btn-webhook-fail');
+      const btnPollingOk  = document.getElementById('fac01-btn-polling-ok');
+      const panelSim      = document.getElementById('fac01-panel-simulator');
+      const statusBadge   = document.getElementById('fac01-status-badge');
+      const logsEl        = document.getElementById('fac01-logs');
+      const msgRetry      = document.getElementById('fac01-msg-retry');
+
+      function log(msg) {
+        const time = new Date().toISOString().split('T')[1].substring(0,12);
+        const div  = document.createElement('div');
+        div.style.cssText = 'margin-bottom:0.2rem;border-bottom:1px solid #374151;padding-bottom:0.2rem;font-size:0.8rem;';
+        div.innerHTML = '<span style="color:#9ca3af;margin-right:6px;">[' + time + ']</span>' + msg;
+        logsEl.appendChild(div);
+        logsEl.scrollTop = logsEl.scrollHeight;
+      }
+
+      function updateStatus(cls, text) {
+        statusBadge.className = 'badge ' + cls;
+        statusBadge.textContent = text;
+      }
+
+      function initiatePayment() {
+        btnPay.classList.add('hidden');
+        msgRetry.classList.add('hidden');
+        panelSim.classList.remove('hidden');
+        updateStatus('status-processing', 'Procesando...');
+        log('Redirigiendo a pasarela de pagos (MercadoPago).');
+        log('Preferencia de pago generada. Inventario retenido temporalmente (TTL iniciado).');
+      }
+
+      function processPaymentResult(status, logMsg) {
+        panelSim.classList.add('hidden');
+        log(logMsg);
+        if (status === 'APPROVED') {
+          updateStatus('status-paid', 'Pagado');
+          log('Idempotencia verificada: Transacción registrada correctamente.');
+          log('Transacción económica completada. Estado del pedido actualizado a "Pagado".');
+          triggerCascadingEvents();
+        } else {
+          updateStatus('status-rejected', 'Rechazado');
+          msgRetry.classList.remove('hidden');
+          btnPay.classList.remove('hidden');
+          btnPay.textContent = 'Reintentar Pago';
+          log('Liberando inventario retenido temporalmente.');
+          log('Notificando al cliente para reintento de pago.');
+        }
+      }
+
+      function triggerCascadingEvents() {
+        log('--- INICIANDO FLUJO EN CASCADA (Event-Driven / Broker) ---');
+        [
+          { delay: 800,  msg: '➤ Evento [Pedido]: Confirmación de pedido enviada al cliente.' },
+          { delay: 1600, msg: '➤ Evento [Inventario]: Inventario consolidado definitivamente.' },
+          { delay: 2400, msg: '➤ Evento [Licencias]: Licencias digitales inyectadas en la cuenta del usuario.' },
+          { delay: 3200, msg: '➤ Evento [Logística]: Orden de armado logístico generada.' },
+          { delay: 4000, msg: '✔ Flujo en cascada completado exitosamente.' }
+        ].forEach(ev => setTimeout(() => log(ev.msg), ev.delay));
+      }
+
+      btnPay.addEventListener('click', initiatePayment);
+      btnWebhookOk.addEventListener('click',   () => processPaymentResult('APPROVED', 'Webhook recibido (HMAC Validado). Estado: Aprobado.'));
+      btnWebhookFail.addEventListener('click',  () => processPaymentResult('REJECTED', 'Webhook recibido. Estado: Rechazado (Fondos insuficientes/Fraude).'));
+      btnPollingOk.addEventListener('click',    () => processPaymentResult('APPROVED', 'Contingencia (Polling): API MercadoPago consultada. Estado: Aprobado.'));
+
+      log('Sistema iniciado. Precondiciones verificadas. Pedido en estado "Pendiente de Pago".');
+    })();
+
+    /* ══════════════════════════════════════════
+       CU-LOG-01 — Inyectar Licencia Battle.net
+    ══════════════════════════════════════════ */
+    (function() {
+      const btn         = document.getElementById('log01-triggerBtn');
+      const logConsole  = document.getElementById('log01-logConsole');
+      const statusBadge = document.getElementById('log01-orderStatus');
+
+      function appendLog(message, type='info') {
+        const p = document.createElement('p');
+        const cls = type === 'warn' ? 'log-warn' : type === 'error' ? 'log-error' : type === 'system' ? 'log-system' : 'log-info';
+        p.className = cls;
+        const time = new Date().toISOString().split('T')[1].slice(0,8);
+        p.textContent = '[' + time + '] ' + message;
+        logConsole.appendChild(p);
+        logConsole.scrollTop = logConsole.scrollHeight;
+      }
+
+      function setStatus(text, type) {
+        statusBadge.textContent = text;
+        statusBadge.className   = 'badge ' + type;
+      }
+
+      function generateUUID() {
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random()*16|0, v = c==='x' ? r : (r&0x3|0x8);
+          return v.toString(16);
+        });
+      }
+
+      function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        logConsole.innerHTML = '';
+        setStatus('Pago Confirmado', 'pending');
+
+        const stock     = document.getElementById('log01-stock').value === 'true';
+        const oauth     = document.getElementById('log01-oauth').value;
+        const apiStatus = document.getElementById('log01-apiStatus').value;
+
+        appendLog('Webhook recibido: Pago del cliente aprobado.', 'system');
+        appendLog('Iniciando flujo CU-LOG-01...');
+
+        await delay(800);
+        appendLog('Validando precondiciones e intentando Pessimistic Locking...');
+
+        if (!stock) {
+          await delay(500);
+          appendLog('CRÍTICO: Stock local = 0 detectado al intentar bloquear recurso.', 'error');
+          appendLog('Ejecutando Flujo Alternativo 2a (Falta de stock crítico)...', 'warn');
+          appendLog('Revirtiendo operación y disparando webhook a Slack/PagerDuty...', 'system');
+          appendLog('Enviando email de disculpas/reembolso al cliente.', 'system');
+          setStatus('Detenido por Falta de Stock', 'error');
+          btn.disabled = false;
+          return;
+        }
+
+        appendLog('Stock validado y bloqueado localmente (Pessimistic Locking).');
+        const idempotencyKey = generateUUID();
+        appendLog('Clave de Idempotencia (UUID v4) generada: ' + idempotencyKey, 'system');
+
+        await delay(800);
+        appendLog('Enviando POST /api/bnet/inject con Headers [X-Idempotency-Key: ' + idempotencyKey + ']...');
+
+        if (oauth === 'invalid') {
+          await delay(600);
+          appendLog('Respuesta API: 401 Unauthorized (Token expirado o revocado)', 'error');
+          appendLog('Ejecutando Excepción: Error de autenticación del usuario...', 'warn');
+          appendLog('Liberando reserva de licencia en DB local.', 'system');
+          appendLog('Enviando Push Notif al cliente para revincular cuenta.', 'system');
+          setStatus('Requiere Acción del Usuario', 'error');
+          btn.disabled = false;
+          return;
+        }
+
+        if (apiStatus === 'timeout') {
+          await delay(1200);
+          appendLog('Intento 1: Timeout superado (>2000ms). Fallo de red.', 'warn');
+          appendLog('Aplicando Exponential Backoff + Jitter...', 'system');
+          await delay(1000);
+          appendLog('Intento 2: Enviando petición de reintento...', 'system');
+          await delay(1200);
+          appendLog('Intento 2: Timeout superado (>2000ms).', 'warn');
+          appendLog('Aplicando Exponential Backoff + Jitter...', 'system');
+          await delay(1500);
+          appendLog('Intento 3: Enviando petición de reintento...', 'system');
+          await delay(500);
+          appendLog('Respuesta API: 200 OK. Reintento exitoso (Flujo Alternativo 3a resuelto).', 'info');
+          finalizeSuccess();
+          return;
+        }
+
+        if (apiStatus === 'down') {
+          await delay(600);
+          appendLog('Respuesta API: 503 Service Unavailable / Connection Refused', 'error');
+          appendLog('Circuit Breaker (Resilience4j) cambió a estado ABIERTO.', 'error');
+          appendLog('Ejecutando Flujo Alternativo 3b (Fallo Parcial / Degradación Elegante)...', 'warn');
+          appendLog('Encolando payload en Dead Letter Queue (RabbitMQ) con ID: ' + idempotencyKey, 'system');
+          appendLog('Confirmando transacción local de reserva de stock.', 'system');
+          setStatus('Pendiente Inyección Asíncrona', 'async');
+          btn.disabled = false;
+          return;
+        }
+
+        await delay(800);
+        appendLog('Respuesta API: 200 OK.', 'info');
+        finalizeSuccess();
+
+        function finalizeSuccess() {
+          const txId = 'BLZ-' + Math.floor(10000000 + Math.random() * 90000000);
+          appendLog('ID Transacción Blizzard recibido: ' + txId, 'system');
+          appendLog('Actualizando orden local y confirmando tx (Commit).', 'system');
+          appendLog('Publicando evento [Order_Fulfilled] en el bus corporativo.', 'system');
+          setStatus('Completada / Entregada', 'success');
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
